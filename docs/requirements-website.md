@@ -1,8 +1,8 @@
-# ウェブサイト要件定義書（ドラフト v0.23）
+# ウェブサイト要件定義書（ドラフト v0.24）
 
 - サイト名：「仕事とITの研究所」ウェブサイト
 - 作成日：2026年11月21日
-- 改訂日：2026年12月6日（v0.23）
+- 改訂日：2026年12月12日（v0.24）
 - 位置づけ：セキュリティ教材の公開・周知を担う公式サイト。学習アプリ（別途要件定義）と対になる「表側」の媒体。
 - 本書はドラフトであり、未決事項は第9章に集約する。
 - 証跡方針：改修は本書への反映（本節の改訂履歴）と、実装リポジトリ（GitHub）のコミット履歴の両方に残す。
@@ -34,6 +34,7 @@
 | v0.21 | 2026-12-05 | 7.2に追記：GitHub Actions のデプロイ手順のコピー対象に materials/・drill-data.js・ファビコン／ロゴ類・IndexNowキーファイルを追加（コピー漏れで教材ページ一式が本番から消える不具合の修正）。フルデプロイ1回で復旧し、教材個別ページ・ドリルデータ・ファビコン／ロゴの配信を検証済み |
 | v0.22 | 2026-12-05 | 教材テーマを2件追加し13テーマ化（4.2）：モバイル端末と私物の業務利用（A.8.1「利用者エンドポイント機器」、/materials/mobile）、暗号化（A.8.24「暗号の利用」、/materials/encryption）。あわせて動画一覧へ「スマホの業務利用」「暗号化」を追加し13本掲載（4.11。サイト内に記事ページが無い動画は note の記事URLへリンクする扱いを追加）、管理策100問ドリルの問題へ動画リンクを表示する仕組みを追加（4.13。build_drill.py が themes.json の管理策対応から videoUrl を生成し、当初13問に表示） |
 | v0.23 | 2026-12-06 | 全ページのメタ情報対策を実施（4.12に仕様を追記）：教材個別ページの title／description をテーマ×管理策で設計した文面へ変更（build_materials.py）、ニュース詳細ページへ OGタグと構造化データ（NewsArticle）を追加（collect_news.py のテンプレート改修＋既存249ページへ一括挿入）、全ページ種別へ twitter:card を追加（記事テンプレートは v7 に更新）。更新はトップ1＋教材13＋記事60＋ニュース249の計323ページ。デプロイ1回で本番反映し、種別ごとのサンプルでタグを実測確認済み。教材ページの og:image は、テーマのカード画像がサイト上に公開URLを持たない（themes.json 内の data URI のみ）ため未設定とし、画像ファイルの公開方法は今後の判断事項とする |
+| v0.24 | 2026-12-12 | 4.14に追記：SPAルート7ページ（/materials、/materials/drill、/news、/articles、/videos、/paid、/support）を独立した静的ページ化。従来は _redirects の200リライトで index.html を返し、title・canonical がトップと同一で、Bingが「トップページの複製」と判定し未登録だった。各ページに固有の title・自己 canonical・設計した description・OG・twitter:card・JSON-LD と、サーバー側描画の実コンテンツ（教材13テーマ一覧、ドリルの収録内容、ニュース100件、記事56本、動画13本、有料記事4本、支援ページの現行文面）を持たせ、SPAの機能（採点・結果保存・絞り込み等）は土台を index.html とすることで維持。生成は scripts/build_spa_pages.py（正本は index.html と各データファイル）。_redirects は各ルートを静的ファイルへ差し向け、末尾スラッシュ付きURLは Pages の正規化で拡張子なし正規URLへ308転送されることを確認。デプロイ2回（当初2ページ＋追加5ページ）で反映し、全7ページの title・canonical を実測確認、IndexNow へ7URLを送信（全て200）。あわせて両ワークフローへ再生成ステップとコピー対象の追加をローカルで実施（GitHub側への反映は連携権限の都合で未実施・実施待ち。7.2に記録） |
 
 ## 1. 目的と背景（業務要件）
 
@@ -177,6 +178,7 @@
 - ニュース詳細ページの型の増強：公開日・出典に加えて種別とカテゴリ（脅威・対象製品）を明示し、「同じ分類のニュース」（同じ種別の新着5件へのリンク）と「関連コンテンツ」（素材集・動画・記事への導線。見出しや対象製品が教材テーマに対応する場合は、そのテーマの個別ページへのリンクを先頭に置く）を設ける。生成は scripts/collect_news.py のテンプレートで行い、自動収集（GitHub Actions）でも同じ型で生成される。JPCERT/CC 由来のページは従来方針どおり見出し・日付・リンクのみとし、関連ニュースは同じ出典の新着とする。
 - .html から拡張子なしURLへの転送は、意図した設計として維持する（サイトマップと canonical は拡張子なしに統一済み）。
 - 効果測定：週報（月曜）で Search Console の理由別件数を追跡し、前回値との増減を確認する（記録は goal の hidden_files/search-console-state.md）。
+- SPAルートの静的ページ化（2026-12-12実施）：素材集（/materials）、管理策100問ドリル（/materials/drill）、ニュース一覧（/news）、記事一覧（/articles）、動画一覧（/videos）、有料記事（/paid）、支援サービス（/support）の7ページは、従来 _redirects の200リライトで単一の index.html を返していたため、title と canonical がトップページと同一になり、Bingで「トップページの複製（canonical）」と判定されて未登録だった。これを改め、各ページを独立した静的ページ（ルートの materials.html・news.html・articles.html・videos.html・paid.html・support.html と materials/drill.html）として配信する。各ページは固有の title、自己URLへの canonical、キーワード設計した description、OGタグ、twitter:card、内容に合う JSON-LD を持ち、本文にはサーバー側で描画した実コンテンツ（一覧や収録内容）を含める。土台は index.html そのものとし、SPAの対話機能（確認問題・ドリルの採点と結果保存、ニュースの絞り込み等）は従来どおり使える。生成は scripts/build_spa_pages.py が行い、正本は index.html と themes.json・drill-data.js・news-data.js・articles-data.js・index.html 内の VIDEOS／PAID_ARTICLES とする。_redirects の該当行は各静的ファイルへの200リライトに差し替え、末尾スラッシュ付きURLは Cloudflare Pages の正規化により拡張子なしの正規URLへ308転送される。反映後に全7ページの title・canonical を実測確認し、IndexNow へ7URLを送信した（応答は全て200）。
 
 ## 5. コンテンツ要件（品質基準）
 - 用語は公式ドキュメント・規格（JIS Q 27000／27001、IPAガイドライン等）の体系的な用語を使う。独自の造語は使わない。
@@ -206,6 +208,7 @@
 - 自動収集・同期：ニュース収集は1日2回（05:30／18:00）、note記事の同期は毎日22:30。GitHub Actions のワークフローが本線で、移行の検証が済むまで Muse 側の代替ジョブを併行稼働させる。
 - デプロイ方針：Cloudflare Pages のデプロイ回数には上限があるため、変更はまとめて1回のデプロイで反映する。検証のための小刻みなデプロイはしない。
 - GitHub Actions のデプロイは /tmp/deploy に必要ファイル一式をコピーすること。wrangler pages deploy は渡したディレクトリでデプロイ全体を置き換えるため、コピー漏れしたファイルは本番から消える。2026-12-05 に materials/・drill-data.js・ファビコン／ロゴ類のコピー漏れで教材ページが本番から消える不具合が発生したため、両ワークフロー（collect-news／sync-note）のコピー対象に追加した。新規ファイル追加時はコピー対象も更新する。
+- 静的ページの再生成（2026-12-12追加）：scripts/build_spa_pages.py が生成する7ファイル（materials.html、materials/drill.html、news.html、articles.html、videos.html、paid.html、support.html）は、両ワークフローのデータ再生成後に再生成ステップで作り直し、コミット対象とデプロイのコピー対象に含める（ニュース・記事データの自動更新で一覧ページが陳腐化しないため）。ローカルのワークフローファイルには反映済みだが、GitHub側リポジトリへのワークフローファイルの反映は、GitHub連携（アプリ）の権限ではワークフローファイルを push できない（403）ため実施待ち。反映が済むまでは、GitHub Actions の自動デプロイにルートの6ファイル（materials.html、news.html、articles.html、videos.html、paid.html、support.html）が含まれない点に注意する（materials/drill.html は materials/ フォルダーごとコピーされるため含まれる）。
 - サイトの脆弱性診断：週1回、公開サイトの応答ヘッダーや公開ファイルの露出を確認し、前週比で報告する。
 - UI/UXの見直し：4.10 の週次サイクルで行う。
 
