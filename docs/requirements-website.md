@@ -1,8 +1,8 @@
-# ウェブサイト要件定義書（ドラフト v0.29）
+# ウェブサイト要件定義書（ドラフト v0.30）
 
 - サイト名：「仕事とITの研究所」ウェブサイト
 - 作成日：2026年11月21日
-- 改訂日：2026年12月18日（v0.29）
+- 改訂日：2026年12月19日（v0.30）
 - 位置づけ：セキュリティ教材の公開・周知を担う公式サイト。学習アプリ（別途要件定義）と対になる「表側」の媒体。
 - 本書はドラフトであり、未決事項は第9章に集約する。
 - 証跡方針：改修は本書への反映（本節の改訂履歴）と、実装リポジトリ（GitHub）のコミット履歴の両方に残す。
@@ -34,6 +34,7 @@
 | v0.21 | 2026-12-05 | 7.2に追記：GitHub Actions のデプロイ手順のコピー対象に materials/・drill-data.js・ファビコン／ロゴ類・IndexNowキーファイルを追加（コピー漏れで教材ページ一式が本番から消える不具合の修正）。フルデプロイ1回で復旧し、教材個別ページ・ドリルデータ・ファビコン／ロゴの配信を検証済み |
 | v0.22 | 2026-12-05 | 教材テーマを2件追加し13テーマ化（4.2）：モバイル端末と私物の業務利用（A.8.1「利用者エンドポイント機器」、/materials/mobile）、暗号化（A.8.24「暗号の利用」、/materials/encryption）。あわせて動画一覧へ「スマホの業務利用」「暗号化」を追加し13本掲載（4.11。サイト内に記事ページが無い動画は note の記事URLへリンクする扱いを追加）、管理策100問ドリルの問題へ動画リンクを表示する仕組みを追加（4.13。build_drill.py が themes.json の管理策対応から videoUrl を生成し、当初13問に表示） |
 | v0.23 | 2026-12-06 | 全ページのメタ情報対策を実施（4.12に仕様を追記）：教材個別ページの title／description をテーマ×管理策で設計した文面へ変更（build_materials.py）、ニュース詳細ページへ OGタグと構造化データ（NewsArticle）を追加（collect_news.py のテンプレート改修＋既存249ページへ一括挿入）、全ページ種別へ twitter:card を追加（記事テンプレートは v7 に更新）。更新はトップ1＋教材13＋記事60＋ニュース249の計323ページ。デプロイ1回で本番反映し、種別ごとのサンプルでタグを実測確認済み。教材ページの og:image は、テーマのカード画像がサイト上に公開URLを持たない（themes.json 内の data URI のみ）ため未設定とし、画像ファイルの公開方法は今後の判断事項とする |
+| v0.30 | 2026-12-19 | 運営者情報ページ（/about）を新設（4.15を追加、4.7のパス一覧にも追加）。運営者は屋号のみとし実名・住所・電話番号は載せない。運営形態（個人運営）・事業内容・公式アカウント（note・YouTube・X）へのリンクを掲載。全ページのフッターに運営者情報へのリンクを追加：SPAシェルのフッターに加え、記事107件・ニュース432件・教材21件の個別ページと生成テンプレート3本（build_teasers.py／collect_news.py／build_materials.py）へ一括挿入。あわせてトップの Organization 構造化データ（publisher）に logo と description を追加し、/about には AboutPage＋Organization の JSON-LD を設定。サイトマップは569URL。デプロイ1回（d16a23f7）で反映し、/about の200応答・フッターのリンク・構造化データを本番で実測確認。GitHub へも反映済み（8コミット：77d97ef9〜0e23c8e4）。両ワークフローのコミット対象・コピー対象への about.html 追加は GitHub Web UI での修正が必要（4.15・7.2の注意を参照） |
 | v0.29 | 2026-12-18 | 動画の公開反映（滞留分の一括実施）：動画一覧へ8本（アクセス制御／事象の報告／情報の分類／情報の転送／物理的入退／クラウドの利用／ランサムウェア／情報セキュリティ方針）を追加し21本掲載（4.11）。あわせて教材テーマを8件追加し21テーマ化（4.2）：アクセス制御（附属書A 5.15、/materials/access。既存の第2波ドラフトを正本として採用）、事象の報告（附属書A 6.8、/materials/reporting）、情報の分類（附属書A 5.12、/materials/classification）、情報の転送（附属書A 5.14、/materials/transfer）、物理的入退（附属書A 7.2、/materials/entry）、クラウドの利用（附属書A 5.23、/materials/cloud）、ランサムウェア対応（応用編。主対応は附属書A 5.26、関連として 8.13・8.7 を併記、/materials/ransomware）、情報セキュリティ方針（附属書A 5.1、/materials/policy）。各テーマは確認問題5問・チェックリスト・動画リンクを持ち、カード画像は既存テーマと同じ画風（紺色のフラットアイコン＋タイトル文字、800×800）で新規作成。管理策100問ドリルの動画リンクは13問から21問へ拡大（4.13）。新規の教材個別ページは両ワークフロー（collect-news／sync-note）が materials/ を丸ごとコピーする対象のため、ワークフローのコピー対象の追加は不要であることを確認。サイトマップは568URL。デプロイ1回（af7b7928）で反映し、動画一覧・教材個別ページ・ドリルデータ・サイトマップを本番で実測確認 |
 | v0.28 | 2026-12-14 | ニュース詳細ページへ独自文章を全件適用（設計v2のニュース施策。ユーザー指示により試行20件を待たず全件実施）：JPCERT/CC由来96件を除く336件に「概要」（出典の公表事実のみ。出典側が「おそれ」とする内容は断定しない）と「実務での位置づけ」（対応する教材テーマと ISO/IEC 27001 附属書A の管理策を明示し、項目固有の確認ポイントを記載。事実と運営側の見解を節で分離）を追加し、description は概要から生成。JPCERT/CC由来は商用利用の確認が取れるまで見出し・日付・リンクのみを維持。生成基盤も併せて改修：news-data.js に positioning／modified 欄を追加し、collect_news.py は再収集時に両欄を引き継ぐ（JPCERTは常に空）、generate_sitemap.py は modified を lastmod に優先採用。あわせてトップページの Organization 構造化データの sameAs に X（https://x.com/jobanditandnote）を追加し、YouTube・note・X の3チャンネルと相互に結んだ。デプロイ1回で反映し、本番で脆弱性DBページ（概要・位置づけの表示と description 差し替え）、JPCERTページ（従来どおり本文なし）、トップ（sameAs）を実測確認。サイトマップは本番560URLと一致を維持し、変更337URLを IndexNow へ送信（200） |
 | v0.27 | 2026-12-13 | パンくず（画面表示と BreadcrumbList 構造化データ）を全ページ種別へ追加：教材個別ページ13件（build_materials.py のテンプレート改修＋再生成）、記事ページ105件・ニュースページ432件（生成テンプレート build_teasers.py／collect_news.py の改修＋既存ページへ一括挿入）、一覧・案内7ページ（build_spa_pages.py の replace_head で BreadcrumbList を付加。ドリルは トップ＞素材集＞ドリル の3階層）。あわせて本番にのみ存在したページ（ニュース183件・記事45件）をローカル正本へ取り込み、サイトマップ掲載558URLとローカル正本を一致させた。デプロイ1回で反映し、種別ごとのサンプルで BreadcrumbList とパンくず表示・200応答を実測確認 |
@@ -121,7 +122,7 @@
 - 料金体系と掲載条件は未決事項（9節）とし、依頼が発生した段階で確定する。
 
 ### 4.7 URL設計（2026-11-28 追加）
-- 各画面にパス型の固有URLを持たせる：トップ（/）、セキュリティニュース（/news）、記事一覧（/articles）、動画一覧（/videos）、素材集（/materials）、有料記事（/paid）、支援サービス（/support）。ニュース個別ページは /news/<ID>、note記事のティザーページは /articles/<記事ID>。
+- 各画面にパス型の固有URLを持たせる：トップ（/）、セキュリティニュース（/news）、記事一覧（/articles）、動画一覧（/videos）、素材集（/materials）、有料記事（/paid）、支援サービス（/support）、運営者情報（/about）。ニュース個別ページは /news/<ID>、note記事のティザーページは /articles/<記事ID>。
 - 実装方式：画面は1つのHTML内のJavaScriptで切り替える構成のため、Cloudflare Pages の _redirects（200リライト）で各パスへ本体を割り当て、開いたパスに応じて初期表示する画面を切り替える。画面ごとにタイトルと説明文（meta description／OGP）も出し分ける。ハッシュ形式（#news 等）も併用可能とする。
 - 正規URLは拡張子なし・ドメインは apex（https://job-and-it-lab.com）に統一し、サイトマップと canonical はこの形式で記載する。
 - 狙い：検索エンジンが画面・記事ごとに別のページとして認識できること。ハッシュだけでは別ページとして扱われないため、パス型を正とする。
@@ -187,6 +188,13 @@
 - 効果測定：週報（月曜）で Search Console の理由別件数を追跡し、前回値との増減を確認する（記録は goal の hidden_files/search-console-state.md）。
 - SPAルートの静的ページ化（2026-12-12実施）：素材集（/materials）、管理策100問ドリル（/materials/drill）、ニュース一覧（/news）、記事一覧（/articles）、動画一覧（/videos）、有料記事（/paid）、支援サービス（/support）の7ページは、従来 _redirects の200リライトで単一の index.html を返していたため、title と canonical がトップページと同一になり、Bingで「トップページの複製（canonical）」と判定されて未登録だった。これを改め、各ページを独立した静的ページ（ルートの materials.html・news.html・articles.html・videos.html・paid.html・support.html と materials/drill.html）として配信する。各ページは固有の title、自己URLへの canonical、キーワード設計した description、OGタグ、twitter:card、内容に合う JSON-LD を持ち、本文にはサーバー側で描画した実コンテンツ（一覧や収録内容）を含める。土台は index.html そのものとし、SPAの対話機能（確認問題・ドリルの採点と結果保存、ニュースの絞り込み等）は従来どおり使える。生成は scripts/build_spa_pages.py が行い、正本は index.html と themes.json・drill-data.js・news-data.js・articles-data.js・index.html 内の VIDEOS／PAID_ARTICLES とする。_redirects の該当行は各静的ファイルへの200リライトに差し替え、末尾スラッシュ付きURLは Cloudflare Pages の正規化により拡張子なしの正規URLへ308転送される。反映後に全7ページの title・canonical を実測確認し、IndexNow へ7URLを送信した（応答は全て200）。
 
+### 4.15 運営者情報ページと組織の構造化データ（2026-12-19 追加）
+- 運営者情報ページ（/about）を新設する。運営主体を明示し、検索エンジンやAIに公式サイトとして認識されやすくすることが目的。掲載内容は、運営者（屋号「仕事とITの研究所」）、運営形態（個人運営）、事業内容（ITと情報セキュリティに関する教材・動画・記事の制作と情報発信。企業向けのIT・セキュリティ支援は準備中として案内する）、公式アカウント（note・YouTube・X）へのリンクとする。実名・住所・電話番号は載せない。
+- 実装は他のSPAルートと同じ方式とし、scripts/build_spa_pages.py が index.html を土台に about.html を生成する（固有の title・canonical・description と、AboutPage＋Organization の JSON-LD、パンくず BreadcrumbList を持つ）。
+- 全ページのフッターから /about へリンクする。SPAシェルのフッターに加え、記事・ニュース・教材の各個別ページのフッターにもリンクを置き、生成テンプレート（build_teasers.py／collect_news.py／build_materials.py）にも同じリンクを含める（再生成で消えないようにするため）。
+- トップページの Organization 構造化データ（WebSite の publisher）に logo（https://job-and-it-lab.com/logo-symbol.png）と description を追加し、name・url・sameAs（note・YouTube・X）とあわせて組織情報をそろえる。
+- 注意：両ワークフロー（collect-news／sync-note）のコミット対象とデプロイ時のコピー対象に about.html がまだ含まれていないため、このまま自動デプロイが走ると /about が配信対象から外れる。ワークフローファイルは GitHub 連携（アプリ）の権限では push できないため、GitHub Web UI から about.html を両対象へ追加する修正が必要（7.2の前例と同じ手順）。
+
 ## 5. コンテンツ要件（品質基準）
 - 用語は公式ドキュメント・規格（JIS Q 27000／27001、IPAガイドライン等）の体系的な用語を使う。独自の造語は使わない。
 - 教材は「1テーマ短時間で完結＋末尾に確認問題」の単位を基本とする。
@@ -216,6 +224,7 @@
 - デプロイ方針：Cloudflare Pages のデプロイ回数には上限があるため、変更はまとめて1回のデプロイで反映する。検証のための小刻みなデプロイはしない。
 - GitHub Actions のデプロイは /tmp/deploy に必要ファイル一式をコピーすること。wrangler pages deploy は渡したディレクトリでデプロイ全体を置き換えるため、コピー漏れしたファイルは本番から消える。2026-12-05 に materials/・drill-data.js・ファビコン／ロゴ類のコピー漏れで教材ページが本番から消える不具合が発生したため、両ワークフロー（collect-news／sync-note）のコピー対象に追加した。新規ファイル追加時はコピー対象も更新する。
 - 静的ページの再生成（2026-12-12追加）：scripts/build_spa_pages.py が生成する7ファイル（materials.html、materials/drill.html、news.html、articles.html、videos.html、paid.html、support.html）は、両ワークフローのデータ再生成後に再生成ステップで作り直し、コミット対象とデプロイのコピー対象に含める（ニュース・記事データの自動更新で一覧ページが陳腐化しないため）。GitHub側リポジトリへのワークフローファイルの反映は、GitHub連携（アプリ）の権限では push できない（403）ため、GitHub Web画面からの直接編集で2026-12-12に実施済み（collect-news 15fa5d4、sync-note 40dd79c）。同日追加した 404.html のコピー対象への追加は、ローカル正本へ反映済みで、GitHub側への反映を実施中。
+- 運営者情報ページの追加に伴うワークフロー修正（2026-12-19）：about.html（build_spa_pages.py が生成する8ファイル目）を両ワークフローのコミット対象とデプロイのコピー対象へ追加する必要がある。ローカル正本のワークフローファイルへの反映も含め、GitHub Web UI での修正待ち（未実施の間は、自動デプロイのたびに /about が配信対象から外れる）。
 - サイトの脆弱性診断：週1回、公開サイトの応答ヘッダーや公開ファイルの露出を確認し、前週比で報告する。
 - UI/UXの見直し：4.10 の週次サイクルで行う。
 
